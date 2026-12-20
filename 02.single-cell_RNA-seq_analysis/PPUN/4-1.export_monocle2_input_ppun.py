@@ -3,28 +3,34 @@
 
 import os
 import scanpy as sc
-import scipy.io as sio
+import scipy.io
 import pandas as pd
 
-# 1. Load the h5ad file 
-work_dir = "/workdir/PPN/monocle"
-adata_path = os.path.join(work_dir, "/workdir/PPN/sub/PP_cluster7_re-merged.h5ad")
+
+work_dir = "/workdir/monocle"
+adata_path = os.path.join(work_dir, "PP_cluster7_re-merged.h5ad")
 
 print(f"Loading {adata_path}...")
 adata = sc.read_h5ad(adata_path)
 
 
-# 2. Extract the counts from the previous step
-counts = adata.layers['counts']
+if adata.raw is not None:
+    print("Extracting raw counts from adata.raw...")
+    counts = adata.raw.X
+    var_names = adata.raw.var_names
+else:
+    print("Extracting counts from adata.X (Ensure these are NOT log-normalized!)...")
+    counts = adata.X
+    var_names = adata.var_names
 
-# 3.  Export the sparse matrix in MatrixMarket format
-sio.mmwrite(os.path.join(out_dir, "counts.mtx"), counts)
 
-# 4. Export cell metadata (including merged_clusters)
-adata.obs.to_csv(os.path.join(out_dir, "metadata.csv"))
+scipy.io.mmwrite(os.path.join(work_dir, "matrix.mtx"), counts.T)
 
-# 5. Export gene names 
-gene_df = pd.DataFrame({"gene_short_name": adata.var_names}, index=adata.var_names)
-gene_df.to_csv(os.path.join(out_dir, "gene_names.csv"))
 
-print("Data export completed! Ready for Monocle 2 pseudotime analysis in R")
+adata.obs.to_csv(os.path.join(work_dir, "cell_meta.csv"))
+
+
+gene_meta = pd.DataFrame(index=var_names)
+gene_meta.to_csv(os.path.join(work_dir, "gene_meta.csv"))
+
+print("Data successfully exported for Monocle 2!")
