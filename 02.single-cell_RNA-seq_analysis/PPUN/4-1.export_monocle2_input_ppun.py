@@ -29,7 +29,6 @@ scipy.io.mmwrite(os.path.join(work_dir, "matrix.mtx"), counts.T)
 
 adata.obs.to_csv(os.path.join(work_dir, "cell_meta.csv"))
 
-
 gene_meta = pd.DataFrame(index=var_names)
 gene_meta.to_csv(os.path.join(work_dir, "gene_meta.csv"))
 
