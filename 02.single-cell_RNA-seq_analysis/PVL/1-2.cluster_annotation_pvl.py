@@ -531,8 +531,8 @@ celltype_dict = {
     "cluster10": "Coelomic epithelial cells",
     "cluster11": "Supporting cells",
     "cluster12": "Ciliated epithelial cells",
-    "cluster13": "Megakaryocytes",
-    "cluster14": "Macrophages"
+    "cluster13": "Thrombocytes",
+    "cluster14": "Leukocytes"
 
 }
 
