@@ -330,8 +330,8 @@ cell_type_map = {
     '11': 'Proximal tubule cells-2',
     '12': 'Erythrocytes',
     '13': 'Ciliated epithelial cells',
-    '14': 'Macrophages',
-    '15': 'Megakaryocytes'
+    '14': 'Leukocytes',
+    '15': 'Thrombocytes'
 }
 
 # Assign final cell type annotations
