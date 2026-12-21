@@ -74,7 +74,7 @@ Parallel workflows for `PPUN/` and `PVL/`:
 
 ### 3. ATAC-seq (`03.ATAC-seq_analysis/`)
 
-Step-by-step chromatin accessibility workflows for stage S36 female gonad and mesonephros samples in `PPU-N` and `PVL`:
+ATAC-seq analysis workflows:
 
 - `script.ATAC-seq_analysis.PPUN.sh`: ATAC-seq analysis workflow for `PPU-N`.
 - `script.ATAC-seq_analysis.PVL.sh`: ATAC-seq analysis workflow for `PVL`.
